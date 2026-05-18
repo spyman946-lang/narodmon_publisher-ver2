@@ -1,0 +1,152 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Интеграция «Narodmon» (narodmon_publisher) с этим MAC уже зарегистрирована. Запись: «{title}», MAC {mac}, состояние: {state_ru}, id: {entry_id}. Откройте «Настройки» → «Устройства и службы» → Narodmon → меню (⋮) → «Настроить» или «Удалить».",
+      "already_in_progress": "Мастер настройки с этим MAC уже открыт в другом окне. Завершите его или отмените.",
+      "updated_existing": "Это не ошибка: запись «Narodmon» (narodmon_publisher) обновлена. Раньше «{title}», теперь «{saved_title}», MAC из формы {mac} (в записи было: {stored_mac}), состояние до перезапуска: {state_ru}, id: {entry_id}. Данные сохранены, перезапуск через секунду. Откройте «Настройки» → «Устройства и службы» → Narodmon → «Настроить», чтобы проверить соответствия датчиков. Если статус «ошибка настройки», откройте журнал по строке narodmon_publisher."
+    },
+    "step": {
+      "user": {
+        "title": "Устройство Narodmon",
+        "description": "MAC устройства из проекта Народный мониторинг. На следующем шаге можно сразу настроить отправку и получение датчиков.",
+        "data": {
+          "mac": "MAC устройства (как в личном кабинете narodmon)",
+          "device_name": "Имя устройства",
+          "owner": "Логин/e-mail владельца на narodmon (для привязки)",
+          "interval_sec": "Интервал отправки, сек"
+        }
+      },
+      "setup_menu": {
+        "title": "Датчики Narodmon",
+        "description": "Публикация ({mappings_count}): {mappings_list}\n\nПолучение (API {api_status}, {subscriptions_count}): {subscriptions_list}\n\nМожно пропустить и настроить позже через «Настроить» у интеграции.",
+        "menu_options": {
+          "add_mapping": "Добавить отправку в narodmon",
+          "add_subscription": "Добавить получение с narodmon",
+          "edit_api": "Указать API-ключ",
+          "finish_setup": "Завершить установку"
+        }
+      },
+      "add_mapping": {
+        "title": "Новое соответствие",
+        "description": "Метрика Narodmon (T1, H1, P1…) уникальна для устройства.",
+        "data": {
+          "entity_id": "Объект Home Assistant",
+          "metric_id": "Метрика на Narodmon",
+          "sensor_name": "Подпись на narodmon (необязательно)"
+        }
+      },
+      "add_subscription": {
+        "title": "Получать данные с narodmon",
+        "description": "Числовой ID датчика с сайта (не метрика T1).",
+        "data": {
+          "narodmon_sensor_id": "ID датчика на narodmon.ru",
+          "subscription_name": "Имя в Home Assistant (необязательно)"
+        }
+      },
+      "edit_api": {
+        "title": "API-ключ narodmon",
+        "data": {
+          "api_key": "API-ключ приложения"
+        }
+      },
+      "finish_setup": {
+        "title": "Готово"
+      }
+    },
+    "error": {
+      "invalid_mac": "MAC должен содержать от 6 до 24 шестнадцатеричных символов",
+      "entity_required": "Выберите объект Home Assistant"
+    }
+  },
+  "options": {
+    "abort": {
+      "complete": "Готово."
+    },
+    "step": {
+      "init": {
+        "title": "Narodmon",
+        "description": "Публикация ({mappings_count}): {mappings_list}\n\nПолучение с narodmon.ru (API {api_status}, {subscriptions_count}): {subscriptions_list}\n\nID датчика на сайте — число в карточке датчика (не метрика T1). API-ключ — в разделе «Мои приложения» на narodmon.ru.",
+        "menu_options": {
+          "add_mapping": "Добавить соответствие (отправка в narodmon)",
+          "remove_mapping": "Удалить соответствие отправки",
+          "edit_interval": "Изменить интервал отправки",
+          "edit_location": "Широта / долгота / высота",
+          "edit_api": "API-ключ для получения данных",
+          "add_subscription": "Добавить датчик для получения",
+          "remove_subscription": "Удалить датчик получения",
+          "edit_fetch_interval": "Интервал опроса narodmon",
+          "finish": "Готово"
+        }
+      },
+      "add_mapping": {
+        "title": "Новое соответствие",
+        "description": "Метрика Narodmon (T1, H1, P1 и т.д.) должна быть уникальна для этого устройства. Список рекомендуемых имён см. в документации narodmon.",
+        "data": {
+          "entity_id": "Объект Home Assistant",
+          "metric_id": "Метрика на Narodmon",
+          "sensor_name": "Подпись на narodmon (необязательно)"
+        }
+      },
+      "remove_mapping": {
+        "title": "Удалить соответствие",
+        "data": {
+          "remove_idx": "Строка для удаления"
+        }
+      },
+      "edit_interval": {
+        "title": "Интервал отправки",
+        "data": {
+          "interval_sec": "Секунды между отправками"
+        }
+      },
+      "edit_location": {
+        "title": "Координаты на карте",
+        "description": "Необязательно. Оставьте поле пустым, чтобы не отправлять параметр. Дробная часть — точка или запятая.",
+        "data": {
+          "lat": "Широта",
+          "lon": "Долгота",
+          "alt": "Высота, м"
+        }
+      },
+      "edit_api": {
+        "title": "API-ключ narodmon",
+        "description": "Ключ из раздела «Мои приложения» на narodmon.ru. Нужен для получения показаний через REST API (cmd sensorsValues). Для личных датчиков может потребоваться авторизация в приложении narodmon.",
+        "data": {
+          "api_key": "API-ключ приложения"
+        }
+      },
+      "add_subscription": {
+        "title": "Получать данные с narodmon",
+        "description": "Укажите числовой ID датчика с сайта narodmon.ru (в URL карточки или в приложении). Это не метрика T1/H1 при отправке.",
+        "data": {
+          "narodmon_sensor_id": "ID датчика на narodmon.ru",
+          "subscription_name": "Имя в Home Assistant (необязательно)"
+        }
+      },
+      "remove_subscription": {
+        "title": "Удалить датчик получения",
+        "data": {
+          "remove_idx": "Датчик для удаления"
+        }
+      },
+      "edit_fetch_interval": {
+        "title": "Интервал опроса",
+        "description": "Как часто запрашивать показания с api.narodmon.ru. Не чаще 1 раза в минуту (ограничение API).",
+        "data": {
+          "fetch_interval_sec": "Секунды между запросами"
+        }
+      },
+      "finish": {
+        "title": "Готово"
+      }
+    },
+    "error": {
+      "entity_required": "Выберите объект Home Assistant",
+      "metric_required": "Укажите непустую метрику (например T1)",
+      "invalid_coordinates": "Некорректное число в координатах",
+      "mapping_duplicate": "Такое соответствие уже есть в списке",
+      "invalid_sensor_id": "Укажите положительный числовой ID датчика",
+      "subscription_duplicate": "Этот ID датчика уже добавлен"
+    }
+  }
+}

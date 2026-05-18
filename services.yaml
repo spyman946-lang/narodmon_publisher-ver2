@@ -1,0 +1,9 @@
+push:
+  name: Отправить показания сейчас
+  description: Немедленно опубликовать на narodmon.ru все настроенные соответствия датчиков.
+  fields:
+    config_entry_id:
+      name: Запись интеграции
+      description: ID записи Narodmon (необязательно; если не указан — отправка для всех устройств Narodmon).
+      required: false
+      example: "01HXXXX"

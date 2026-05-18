@@ -1,0 +1,150 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Narodmon (narodmon_publisher) is already set up for this MAC. Entry: \"{title}\", MAC {mac}, state: {state_ru}, id: {entry_id}. Open Settings → Devices & services → Narodmon → (⋮) → Configure or Delete.",
+      "already_in_progress": "A setup dialog for this MAC is already open in another window. Finish or cancel it.",
+      "updated_existing": "This is not a failure: your Narodmon (narodmon_publisher) entry was updated. Previously \"{title}\", now \"{saved_title}\", MAC from the form {mac} (stored: {stored_mac}), state before reload: {state_ru}, id: {entry_id}. Data saved; reload runs in about a second. Open Settings → Devices & services → Narodmon → Configure to verify sensor mappings. If you see a setup error, check the log for narodmon_publisher."
+    },
+    "step": {
+      "user": {
+        "title": "Narodmon device",
+        "description": "Device MAC from the Narodmon project. On the next step you can configure upload and fetch sensors.",
+        "data": {
+          "mac": "Device MAC (as in narodmon account)",
+          "device_name": "Device name",
+          "owner": "Narodmon owner login/e-mail (for binding)",
+          "interval_sec": "Upload interval, sec"
+        }
+      },
+      "setup_menu": {
+        "title": "Narodmon sensors",
+        "description": "Publish ({mappings_count}): {mappings_list}\n\nFetch (API {api_status}, {subscriptions_count}): {subscriptions_list}\n\nYou can skip and configure later via Configure on the integration.",
+        "menu_options": {
+          "add_mapping": "Add upload to narodmon",
+          "add_subscription": "Add fetch from narodmon",
+          "edit_api": "Set API key",
+          "finish_setup": "Finish setup"
+        }
+      },
+      "add_mapping": {
+        "title": "New mapping",
+        "data": {
+          "entity_id": "Home Assistant entity",
+          "metric_id": "Narodmon metric",
+          "sensor_name": "Label on narodmon (optional)"
+        }
+      },
+      "add_subscription": {
+        "title": "Fetch from narodmon",
+        "data": {
+          "narodmon_sensor_id": "Sensor ID on narodmon.ru",
+          "subscription_name": "Name in Home Assistant (optional)"
+        }
+      },
+      "edit_api": {
+        "title": "Narodmon API key",
+        "data": {
+          "api_key": "Application API key"
+        }
+      },
+      "finish_setup": {
+        "title": "Done"
+      }
+    },
+    "error": {
+      "invalid_mac": "MAC must be 6–24 hexadecimal characters",
+      "entity_required": "Select a Home Assistant entity"
+    }
+  },
+  "options": {
+    "abort": {
+      "complete": "Done."
+    },
+    "step": {
+      "init": {
+        "title": "Narodmon",
+        "description": "Publish ({mappings_count}): {mappings_list}\n\nFetch from narodmon.ru (API {api_status}, {subscriptions_count}): {subscriptions_list}\n\nSensor ID on the website is the numeric ID on the sensor card (not the T1 metric). API key is under My Applications on narodmon.ru.",
+        "menu_options": {
+          "add_mapping": "Add mapping (upload to narodmon)",
+          "remove_mapping": "Remove upload mapping",
+          "edit_interval": "Change upload interval",
+          "edit_location": "Latitude / longitude / altitude",
+          "edit_api": "API key for fetching data",
+          "add_subscription": "Add sensor to fetch",
+          "remove_subscription": "Remove fetched sensor",
+          "edit_fetch_interval": "Narodmon poll interval",
+          "finish": "Done"
+        }
+      },
+      "add_mapping": {
+        "title": "New mapping",
+        "description": "Narodmon metric (T1, H1, P1, etc.) must be unique for this device. See narodmon documentation for recommended names.",
+        "data": {
+          "entity_id": "Home Assistant entity",
+          "metric_id": "Narodmon metric",
+          "sensor_name": "Label on narodmon (optional)"
+        }
+      },
+      "remove_mapping": {
+        "title": "Remove mapping",
+        "data": {
+          "remove_idx": "Row to remove"
+        }
+      },
+      "edit_interval": {
+        "title": "Upload interval",
+        "data": {
+          "interval_sec": "Seconds between uploads"
+        }
+      },
+      "edit_location": {
+        "title": "Map coordinates",
+        "description": "Optional. Leave empty to omit. Use dot or comma as decimal separator.",
+        "data": {
+          "lat": "Latitude",
+          "lon": "Longitude",
+          "alt": "Altitude, m"
+        }
+      },
+      "edit_api": {
+        "title": "Narodmon API key",
+        "description": "Key from My Applications on narodmon.ru. Required to fetch readings via REST API (sensorsValues). Private sensors may require authorization in the narodmon app.",
+        "data": {
+          "api_key": "Application API key"
+        }
+      },
+      "add_subscription": {
+        "title": "Fetch from narodmon",
+        "description": "Enter the numeric sensor ID from narodmon.ru (in the sensor URL or app). This is not the T1/H1 upload metric.",
+        "data": {
+          "narodmon_sensor_id": "Sensor ID on narodmon.ru",
+          "subscription_name": "Name in Home Assistant (optional)"
+        }
+      },
+      "remove_subscription": {
+        "title": "Remove fetched sensor",
+        "data": {
+          "remove_idx": "Sensor to remove"
+        }
+      },
+      "edit_fetch_interval": {
+        "title": "Poll interval",
+        "description": "How often to query api.narodmon.ru. API limit: at most once per minute.",
+        "data": {
+          "fetch_interval_sec": "Seconds between requests"
+        }
+      },
+      "finish": {
+        "title": "Done"
+      }
+    },
+    "error": {
+      "entity_required": "Select a Home Assistant entity",
+      "metric_required": "Enter a non-empty metric (e.g. T1)",
+      "invalid_coordinates": "Invalid number in coordinates",
+      "mapping_duplicate": "This mapping is already in the list",
+      "invalid_sensor_id": "Enter a positive numeric sensor ID",
+      "subscription_duplicate": "This sensor ID is already added"
+    }
+  }
+}
